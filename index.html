@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【五年級社會科 期末考全範圍影音防線】</title>
+    <style>
+        /* 核心世界觀：星空黑與戰術指揮中心風格 */
+        body {
+            background-color: #0d1117;
+            background-image: radial-gradient(circle at top, #161b22 0%, #0d1117 100%);
+            color: #c9d1d9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 標題霓虹特效 */
+        h1 {
+            color: #58a6ff;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(88, 166, 255, 0.5), 0 0 20px rgba(88, 166, 255, 0.3);
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: #ffd700;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+            font-weight: bold;
+        }
+
+        /* 副本防線區塊 (Grid 排版) */
+        .defense-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 40px;
+        }
+
+        /* 伺服器面板卡片 */
+        .server-card {
+            background: rgba(22, 27, 34, 0.8);
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        .server-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* 各伺服器專屬標題顏色 */
+        .hanlin-title { color: #00ffff; text-shadow: 0 0 8px rgba(0, 255, 255, 0.5); border-bottom: 2px solid #00ffff; padding-bottom: 10px;}
+        .kanghsuan-title { color: #39ff14; text-shadow: 0 0 8px rgba(57, 255, 20, 0.5); border-bottom: 2px solid #39ff14; padding-bottom: 10px;}
+        .nanyi-title { color: #ff073a; text-shadow: 0 0 8px rgba(255, 7, 58, 0.5); border-bottom: 2px solid #ff073a; padding-bottom: 10px;}
+
+        /* 單元列表 */
+        .unit-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        .unit-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* 互動按鈕設計：呼吸發光特效 */
+        .btn {
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            color: #fff;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+        
+        .btn-video {
+            background: linear-gradient(135deg, #1e90ff, #00bfff);
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+        }
+        .btn-video:hover {
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.8);
+            transform: scale(1.05);
+        }
+
+        .btn-audio {
+            background: linear-gradient(135deg, #8a2be2, #da70d6);
+            box-shadow: 0 0 10px rgba(218, 112, 214, 0.4);
+        }
+        .btn-audio:hover {
+            box-shadow: 0 0 20px rgba(218, 112, 214, 0.8);
+            transform: scale(1.05);
+        }
+
+        /* 特別專題裝備區 */
+        .special-ops {
+            background: linear-gradient(45deg, #2b1b04, #1a1a1a);
+            border: 2px solid #ffd700;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 1200px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            margin-bottom: 40px;
+        }
+        .btn-epic {
+            background: linear-gradient(135deg, #ffa500, #ff4500);
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(255, 69, 0, 0.6);
+            animation: pulse-epic 2s infinite;
+        }
+        @keyframes pulse-epic {
+            0% { box-shadow: 0 0 15px rgba(255, 69, 0, 0.6); }
+            50% { box-shadow: 0 0 25px rgba(255, 69, 0, 1); }
+            100% { box-shadow: 0 0 15px rgba(255, 69, 0, 0.6); }
+        }
+
+        /* 後勤補給模組 */
+        .logistics-footer {
+            margin-top: 20px;
+            padding-top: 30px;
+            border-top: 1px dashed #30363d;
+            width: 100%;
+            text-align: center;
+        }
+        .qr-code {
+            max-width: 150px;
+            border: 4px solid #58a6ff;
+            border-radius: 10px;
+            padding: 5px;
+            background: #fff;
+            margin-bottom: 15px;
+        }
+        .btn-coffee {
+            background: linear-gradient(135deg, #ff4081, #f50057);
+            font-size: 1.2rem;
+            padding: 12px 25px;
+            border-radius: 50px;
+            box-shadow: 0 0 15px rgba(245, 0, 87, 0.5);
+            margin-top: 10px;
+        }
+        .btn-coffee:hover {
+            box-shadow: 0 0 25px rgba(245, 0, 87, 0.9);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>【五年級社會科 期末考全範圍影音防線】</h1>
+    <div class="subtitle">🚀 期末考全影音上線 ！「掌握全局、超前部署」叔叔陪你輾壓期末考 🚀</div>
+
+    <div class="defense-grid">
+        <div class="server-card">
+            <h2 class="hanlin-title">🔷 翰林伺服器防線</h2>
+            
+            <div class="unit-row">
+                <span class="unit-name">單元 3-1</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/H84RGiVGytQ" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/5RAJMHF3auiwuSvaEPw72o?si=acM9Tte8QF-GFhf8tlbR7w" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+            <div class="unit-row">
+                <span class="unit-name">單元 3-2</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/I_2QKMtqMvQ" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/3XgMKrkVXUXAkeVAAp8Wez?si=TSMExM3lSBWYqhlpr6yDow" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+            <div class="unit-row">
+                <span class="unit-name">單元 4-1</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/nmzsrbWizuk" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/0Mil8jcitD3g1KMrl8vSoT?si=TO8zvYqSTqSyjX6f6vetnA" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+            <div class="unit-row">
+                <span class="unit-name">單元 4-2</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/fCwwxOPDyJM" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/50v1smgSiGP5x5bRQhEqjS?si=eMU-vbtiSV24stdGfAk1_A" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+            <div class="unit-row">
+                <span class="unit-name">單元 4-3</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/0vofz7qY2II" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/5jiyVIAnDL3nEZsUkewXM8?si=KAbXmcOiSs6djCmvTc1sUg" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="server-card">
+            <h2 class="kanghsuan-title">🟩 康軒伺服器防線</h2>
+            
+            <div class="unit-row">
+                <span class="unit-name">單元 3-1</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/thpw8eZfjAg" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/4klggzX97LhkBpaQ3AApll?si=-V6hiWEBSKqpK0TXfJ3RMA" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+            <div class="unit-row">
+                <span class="unit-name">單元 3-2</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/8VOHs4kTkYE" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/1IV74xmTeTzNFFsvLc2Ho6?si=kpSl-by_S8us7_pnSZddVg" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+            <div class="unit-row">
+                <span class="unit-name">單元 4-1</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/v7Rh-0ePy2U" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/5vjbFna79KXeYTwBUbInuH?si=TxPEUVAxRyWfZ_pUU7XnMQ" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+            <div class="unit-row">
+                <span class="unit-name">單元 4-2</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/tUd-01JCQvU" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/06GGHaTr49zIcrn6M9Nv36?si=xYZDhCLJSd2FChXAXkk18w" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+            <div class="unit-row">
+                <span class="unit-name">單元 4-3</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/WVrjAksewq0" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/7ANZIf7dLrcGy4xf8gkA8w?si=99yiR8gXSRCpQHxAoXlzFA" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="server-card">
+            <h2 class="nanyi-title">🟥 南一伺服器防線</h2>
+            
+            <div class="unit-row">
+                <span class="unit-name">單元 3-1</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/YdrRnjUZotQ" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/4klggzX97LhkBpaQ3AApll?si=-V6hiWEBSKqpK0TXfJ3RMA" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+            <div class="unit-row">
+                <span class="unit-name">單元 3-2</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/Z7IHlnuCztg" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/4hLHVu0cEgjVfBkMl2LGCm?si=_M9hd2DeTPiUwRYvAj-DCA" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+            <div class="unit-row">
+                <span class="unit-name">單元 4-1</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/imH0SNywY_E" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/70iQYzwd6BCAzxJvFFfnJu?si=G0jqYSB0TL-NvmmF33uUXQ" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+            <div class="unit-row">
+                <span class="unit-name">單元 4-2</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/fu8TA_NAM4U" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/20hu0EIxUMkrpazQkcVvUO?si=mlmWVKc6TVKu4QBUqESkdw" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+            <div class="unit-row">
+                <span class="unit-name">單元 4-3</span>
+                <div class="btn-group">
+                    <a href="https://youtu.be/3MfvGH7i_p8" target="_blank" class="btn btn-video">📺 看動畫</a>
+                    <a href="https://open.spotify.com/episode/0qJpjtSuHglTDVgYtzR4SE?si=nzi-6PCSQIWBe_05-PMIoA" target="_blank" class="btn btn-audio">🎧 聽故事</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="special-ops">
+        <h2 style="color: #ffd700; margin-top: 0;">⚔️ 隱藏史詩裝備解鎖</h2>
+        <p>考前衝刺必備！領取你的神裝 Buff</p>
+        <a href="https://drive.google.com/drive/folders/1qimCdCpgZFAT74DLP-t6CSWt4neYTiMe?usp=sharing" target="_blank" class="btn btn-epic">🗺️ 開啟漫畫藏寶庫</a>
+    </div>
+
+    <div class="logistics-footer">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==" alt="贊助叔叔 QR Code" class="qr-code">
+        <br>
+        <a href="https://portaly.cc/uncle6/support" target="_blank" class="btn btn-coffee">👉 點這裡請叔叔喝杯咖啡</a>
+    </div>
+
+</body>
+</html>
